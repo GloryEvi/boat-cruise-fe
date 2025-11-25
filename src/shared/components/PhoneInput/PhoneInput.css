@@ -1,0 +1,81 @@
+.phone-input-wrapper {
+  margin-bottom: 12px;
+}
+
+.phone-input-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.phone-input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.phone-input-container:focus-within {
+  border-color: #1f2937;
+  box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.1);
+}
+
+.phone-input-container.phone-input-error {
+  border-color: #ef4444;
+}
+
+.phone-input-container.phone-input-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.phone-input-prefix {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+}
+
+.phone-flag {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.phone-code {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.phone-divider {
+  width: 1px;
+  height: 30px;
+  background-color: #d1d5db;
+}
+
+.phone-input-field {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.phone-input-field::placeholder {
+  color: #9ca3af;
+}
+
+.phone-input-error-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #ef4444;
+}

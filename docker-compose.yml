@@ -1,0 +1,39 @@
+# Base configuration to be extended
+x-app-defaults: &app-defaults
+  restart: unless-stopped
+  networks:
+    - breet_boatcruise
+  healthcheck:
+    test: curl --write-out 'HTTP %{http_code}' --fail --silent --output /dev/null http://localhost:3000
+    interval: 30s
+    timeout: 10s
+    retries: 3
+
+services:
+  breet-boat-cruise_local:
+    <<: *app-defaults
+    build:
+      context: .
+    ports: ['3001:3000']
+  breet-boat-cruise_preview:
+    <<: *app-defaults
+    build:
+      context: .
+    labels:
+      caddy_0: 'preview.boatcruise.breet.io'
+      caddy_0.reverse_proxy: '{{upstreams 3000}}'
+      caddy_1: www.preview.boatcruise.breet.io
+      caddy_1.redir: https://preview.boatcruise.breet.io{uri}
+  breet-boat-cruise_development:
+    <<: *app-defaults
+    build:
+      context: .
+    labels:
+      caddy_0: dev.boatcruise.breet.io
+      caddy_0.reverse_proxy: '{{upstreams 3000}}'
+      caddy_1: www.dev.boatcruise.breet.io
+      caddy_1.redir: https://dev.boatcruise.breet.io{uri}
+
+networks:
+  breet_boatcruise:
+    external: true

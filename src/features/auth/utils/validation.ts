@@ -50,7 +50,7 @@ export const validateField = <T, K extends keyof T>(
   return undefined;
 };
 
-export const validateForm = <T extends Record<string, unknown>>(
+export const validateForm = <T extends object>(
   formData: T,
   validationRules: ValidationRules<T>
 ): Partial<Record<keyof T, string>> => {

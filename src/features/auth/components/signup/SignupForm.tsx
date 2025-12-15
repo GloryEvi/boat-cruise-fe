@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
+import { Button } from '../../../../shared/components/Button/Button';
 import { Input } from '../../../../shared/components/Input/Input';
 import { PhoneInput } from '../../../../shared/components/PhoneInput/PhoneInput';
-import { Button } from '../../../../shared/components/Button/Button';
-import { useSignupForm } from '../../utils/useSignupForm';
 import { signupFields } from '../../utils/signup.config';
-import './SignupForm.css';
+import { useSignupForm } from '../../utils/useSignupForm';
+import './SignUpForm.css';
 
 export const SignupForm = () => {
   const { formData, errors, isLoading, handleChange, handleSubmit } =

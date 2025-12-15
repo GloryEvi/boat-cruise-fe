@@ -1,0 +1,37 @@
+name: Manual Deploy - Preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        description: Target environment
+        default: 'development'
+        options:
+          - development
+
+permissions:
+  id-token: write
+  packages: read
+  contents: read
+  actions: read
+
+jobs:
+  build-preview:
+    uses: breetometer/breet-shared/.github/workflows/_react-app-build.yml@main
+    secrets: inherit
+    with:
+      environment: ${{ github.event.inputs.environment || 'development' }}
+      workflow_name: Boat Cruise
+      package_manager: 'pnpm'
+
+  deploy-preview:
+    needs: [build-preview]
+    uses: breetometer/breet-shared/.github/workflows/_react-app-deploy.yml@main
+    secrets: inherit
+    with:
+      deploy_path: /var/www/breet-boat-cruise
+      app_name: breet-boat-cruise
+      app_network: breet_boatcruise
+      environment: ${{ github.event.inputs.environment || 'development' }}
+      workflow_name: Boat Cruise

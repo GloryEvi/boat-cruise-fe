@@ -1,0 +1,46 @@
+name: PR Preview
+
+on:
+  pull_request:
+    types: [opened, closed, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: false
+
+jobs:
+  build-preview:
+    if: |
+      (github.event.action == 'labeled' && github.event.label.name == 'preview-link') ||
+      ((github.event.action == 'synchronize' || github.event.action == 'reopened') && 
+       contains(github.event.pull_request.labels.*.name, 'preview-link'))
+    uses: breetometer/breet-shared/.github/workflows/_react-app-build.yml@main
+    secrets: inherit
+    with:
+      environment: preview
+      package_manager: 'pnpm'
+      workflow_name: Boat Cruise
+
+  deploy-preview:
+    needs: build-preview
+    if: always() && needs.build-preview.result == 'success'
+    uses: breetometer/breet-shared/.github/workflows/_react-app-preview-deploy.yml@main
+    secrets: inherit
+    with:
+      preview_name: 'pr-${{ github.event.number }}'
+      preview_path: '/var/www/previews/breet-boat-cruise-pr-${{ github.event.number }}'
+      base_domain: 'boatcruise.breet.io'
+      container_name: 'breet-boat-cruise_preview'
+      network_name: 'breet_boatcruise'
+
+  cleanup-preview:
+    if: |
+      (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview-link')) || 
+      (github.event.action == 'unlabeled' && github.event.label.name == 'preview-link')
+    uses: breetometer/breet-shared/.github/workflows/_react-app-preview-cleanup.yml@main
+    secrets: inherit
+    with:
+      preview_name: 'pr-${{ github.event.number }}'
+      preview_path: '/var/www/previews/breet-boat-cruise-pr-${{ github.event.number }}'
+      base_domain: 'breetic.breet.io'
+      container_name: 'breet-boat-cruise_preview'

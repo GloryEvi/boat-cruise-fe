@@ -1,0 +1,63 @@
+.featured-yachts-page {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  padding: 100px 0 80px;
+}
+
+.featured-yachts-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.go-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #6b7280;
+  text-decoration: none;
+  margin-bottom: 32px;
+  transition: color 0.2s;
+}
+
+.go-back-link:hover {
+  color: #1f2937;
+}
+
+.featured-yachts-header {
+  margin-bottom: 32px;
+}
+
+.featured-yachts-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+}
+
+.featured-yachts-count {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .featured-yachts-container {
+    padding: 0 24px;
+  }
+
+  .featured-yachts-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-yachts-page {
+    padding: 80px 0 60px;
+  }
+
+  .featured-yachts-title {
+    font-size: 24px;
+  }
+}

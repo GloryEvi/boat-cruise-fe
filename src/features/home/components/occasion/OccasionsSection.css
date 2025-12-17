@@ -1,0 +1,127 @@
+.occasions-section {
+  padding: 50px 0;
+  background-color: white;
+}
+
+.occasions-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.occasions-header {
+  margin-bottom: 38px;
+}
+
+.occasions-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: #171717;
+  margin: 0 0 8px 0;
+}
+
+.occasions-subtitle {
+  font-size: 20px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.occasions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.occasion-card {
+  position: relative;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.occasion-card:hover {
+  transform: translateY(-4px);
+}
+
+.occasion-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.occasion-card:hover .occasion-image {
+  transform: scale(1.05);
+}
+
+.occasion-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.3) 50%,
+    transparent
+  );
+}
+
+.occasion-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px;
+  color: white;
+}
+
+.occasion-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.occasion-description {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.95;
+}
+
+@media (max-width: 1024px) {
+  .occasions-container {
+    padding: 0 24px;
+  }
+
+  .occasions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .occasions-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .occasions-section {
+    padding: 60px 0;
+  }
+
+  .occasions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .occasion-card {
+    height: 350px;
+  }
+
+  .occasions-title {
+    font-size: 28px;
+  }
+
+  .occasion-title {
+    font-size: 24px;
+  }
+}

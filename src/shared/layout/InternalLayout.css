@@ -1,0 +1,8 @@
+.internal-layout {
+  min-height: 100vh;
+}
+
+.internal-main-content {
+  min-height: 100vh;
+  padding-top: 72px;
+}

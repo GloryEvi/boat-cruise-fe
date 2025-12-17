@@ -1,21 +1,33 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../../shared/types/useAuth';
 import type { FormEvent } from 'react';
 import type { LoginFormData } from '../types/auth.types';
-import { validateForm } from './validation';
-import { loginValidationRules } from './login.config';
-
-const initialFormData: LoginFormData = {
-  email: '',
-  password: '',
-};
 
 export const useLoginForm = () => {
-  const [formData, setFormData] = useState<LoginFormData>(initialFormData);
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const [formData, setFormData] = useState<LoginFormData>({
+    email: '',
+    password: '',
+  });
   const [errors, setErrors] = useState<Partial<LoginFormData>>({});
   const [isLoading, setIsLoading] = useState(false);
 
   const validate = (): boolean => {
-    const newErrors = validateForm(formData, loginValidationRules);
+    const newErrors: Partial<LoginFormData> = {};
+
+    if (!formData.email) {
+      newErrors.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = 'Invalid email address';
+    }
+
+    if (!formData.password) {
+      newErrors.password = 'Password is required';
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -36,8 +48,15 @@ export const useLoginForm = () => {
 
     // TODO: Replace with API call
     setTimeout(() => {
+      // Mock user data
+      const user = {
+        id: '1',
+        email: formData.email,
+      };
+
+      login(user);
       setIsLoading(false);
-      // Navigate to home
+      navigate('/home');
     }, 2000);
   };
 

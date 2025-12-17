@@ -98,7 +98,7 @@ export const useVerification = (email: string, type: VerificationType) => {
 
     setIsLoading(true);
 
-    // TODO: Replace with actual API call
+    // TODO: Replace with API call
     setTimeout(() => {
       setIsLoading(false);
 

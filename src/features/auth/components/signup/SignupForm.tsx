@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../../../../shared/components/Button/Button';
 import { Input } from '../../../../shared/components/Input/Input';
 import { PhoneInput } from '../../../../shared/components/PhoneInput/PhoneInput';
@@ -10,9 +10,11 @@ export const SignupForm = () => {
   const { formData, errors, isLoading, handleChange, handleSubmit } =
     useSignupForm();
 
+  const navigate = useNavigate();
+
   const handleGuestContinue = () => {
     console.log('Continue as guest');
-    // TODO: Handle guest navigation
+    navigate('/home');
   };
 
   const renderField = (field: (typeof signupFields)[number]) => {

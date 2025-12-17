@@ -1,6 +1,6 @@
 export const VERIFICATION_CONFIG = {
   CODE_LENGTH: 6,
-  INITIAL_TIME: 299, // 4:59 in seconds
+  INITIAL_TIME: 299,
   SUCCESS_MESSAGE_DURATION: 3000,
   API_DELAY: 2000, // Mock API delay
 } as const;

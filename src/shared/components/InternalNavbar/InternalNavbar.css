@@ -39,7 +39,7 @@
 
 .internal-navbar-links {
   display: flex;
-  align-items: center;
+  align-items: left;
   gap: 40px;
   list-style: none;
   margin: 0;
@@ -161,7 +161,7 @@
     top: 72px;
     left: 0;
     right: 0;
-    background: #1f2937;
+    background: #fff;
     flex-direction: column;
     padding: 16px 24px;
     gap: 0;
@@ -175,6 +175,8 @@
   .internal-nav-link {
     padding: 12px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #000;
+    font-weight: 500;
   }
 
   .mobile-menu-toggle {

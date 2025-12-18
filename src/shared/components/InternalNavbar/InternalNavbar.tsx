@@ -1,38 +1,29 @@
-import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../types/useAuth';
 import { UserMenu } from '../UserMenu/UserMenu';
+import { useActiveRoute, useClickOutside } from '../../hooks/useNavigation';
 import './InternalNavbar.css';
 
 export const InternalNavbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLUListElement>(null);
-  const location = useLocation();
   const { isLoggedIn } = useAuth();
+
+  const isActive = useActiveRoute();
+
+  useClickOutside(
+    mobileMenuRef,
+    isMobileMenuOpen,
+    () => setIsMobileMenuOpen(false),
+    '.internal-mobile-menu-toggle'
+  );
 
   const navLinks = [
     { name: 'Home', path: '/home' },
     { name: 'About Us', path: '/home#occasions' },
     { name: 'My bookings', path: '/bookings' },
   ];
-
-  const isActive = (path: string) => location.pathname === path;
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        isMobileMenuOpen &&
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(event.target as Node) &&
-        !(event.target as HTMLElement).closest('.internal-mobile-menu-toggle')
-      ) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMobileMenuOpen]);
 
   return (
     <nav className="internal-navbar">
@@ -77,6 +68,7 @@ export const InternalNavbar = () => {
               <Link
                 to={link.path}
                 className={`internal-nav-link ${isActive(link.path) ? 'active' : ''}`}
+                onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
               </Link>

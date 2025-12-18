@@ -3,13 +3,11 @@ export interface SignupFormData {
   mobile: string;
   password: string;
   confirmPassword: string;
-  [key: string]: string;
 }
 
 export interface LoginFormData {
   email: string;
   password: string;
-  [key: string]: string;
 }
 
 export interface User {
@@ -32,10 +30,8 @@ export interface AuthError {
 export interface ResetPasswordFormData {
   password: string;
   confirmPassword: string;
-  [key: string]: string;
 }
 
 export interface ForgotPasswordFormData {
   email: string;
-  [key: string]: string;
 }

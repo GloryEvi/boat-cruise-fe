@@ -5,8 +5,10 @@
   transition:
     transform 0.3s,
     box-shadow 0.3s;
-  cursor: pointer;
   border: 1px solid #e5e7eb;
+  text-decoration: none;
+  color: inherit;
+  display: block;
 }
 
 .yacht-listing-card:hover {
@@ -106,6 +108,8 @@
   font-size: 14px;
   font-weight: 500;
   transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
 }
 
 .view-details-btn:hover {

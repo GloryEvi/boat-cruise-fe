@@ -1,15 +1,24 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../types/useAuth';
 import { UserMenu } from '../UserMenu/UserMenu';
+import { useActiveRoute, useClickOutside } from '../../hooks/useNavigation';
 import './Navbar.css';
 
 export const Navbar = () => {
-  const location = useLocation();
   const { isLoggedIn } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLUListElement>(null);
+
+  const isActive = useActiveRoute();
+
+  useClickOutside(
+    mobileMenuRef,
+    isMobileMenuOpen,
+    () => setIsMobileMenuOpen(false),
+    '.mobile-menu-toggle'
+  );
 
   const navLinks = [
     { name: 'Home', path: '/home' },
@@ -17,8 +26,6 @@ export const Navbar = () => {
     { name: 'Featured', section: 'featured' },
     { name: 'How it works', section: 'how-it-works' },
   ];
-
-  const isActive = (path: string) => location.pathname === path;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,22 +36,6 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        isMobileMenuOpen &&
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(event.target as Node) &&
-        !(event.target as HTMLElement).closest('.mobile-menu-toggle')
-      ) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMobileMenuOpen]);
-
   const handleNavClick = (e: React.MouseEvent, link: (typeof navLinks)[0]) => {
     if (link.section) {
       e.preventDefault();
@@ -52,6 +43,7 @@ export const Navbar = () => {
       if (section) {
         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+      setIsMobileMenuOpen(false);
     }
   };
 
@@ -107,6 +99,7 @@ export const Navbar = () => {
                 <Link
                   to={link.path!}
                   className={`nav-link ${isActive(link.path!) ? 'active' : ''}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
                 </Link>

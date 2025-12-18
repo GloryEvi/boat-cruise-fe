@@ -1,4 +1,4 @@
-import type { Yacht } from '../types/yacht.types';
+import type { Yacht, YachtDetails } from '../types/yacht.types';
 
 export const ALL_YACHTS: Yacht[] = [
   {
@@ -134,3 +134,47 @@ export const ALL_YACHTS: Yacht[] = [
     location: 'Miami Beach',
   },
 ];
+
+export const MOCK_YACHT_DETAILS: YachtDetails = {
+  id: '1',
+  name: 'The Serenity Yacht',
+  operator: 'Luxury Cruises Ltd',
+  image: '/assets/yachts/yacht-1.jpg',
+  pricePerHour: 45000,
+  rating: 4.8,
+  reviewsCount: 200,
+  capacity: 12,
+  location: 'Lagos',
+  description:
+    "Embark on an unforgettable journey aboard the Serenity Yacht, a luxurious 50-foot vessel designed for comfort and style. Whether you're seeking a peaceful day on the water, a vibrant party with friends, or a romantic sunset cruise, the Serenity Yacht offers an exceptional experience with spacious decks, elegant interiors, and modern amenities. Perfect for special occasions or leisurely escapes.",
+  images: [
+    '/assets/yachts/details/detail-1.png',
+    '/assets/yachts/details/detail-2.png',
+    '/assets/yachts/details/detail-3.png',
+    '/assets/yachts/details/detail-4.png',
+    '/assets/yachts/details/detail-5.png',
+  ],
+  included: [
+    'Experienced captain & crew',
+    'Bottle water & ice',
+    'Floating mat & swim equipments',
+    'Bluetooth sound system',
+    'Safety equipments',
+  ],
+  cancellationPolicy: {
+    gracePeriod: '24 hours',
+    description:
+      "You can cancel within 24 hours and get a full refund provided there's at least 72 hours before the charter start time",
+  },
+  host: {
+    name: 'Captain Toyin',
+    avatar: '/assets/yachts/hosts/captain-toyin.png',
+    joinedDate: 'May 2024',
+    operatorReviews: 52,
+  },
+  durationOptions: [
+    { duration: '1 hour', price: 45000 },
+    { duration: '2 hours', price: 90000 },
+    { duration: '3 hours', price: 135000 },
+  ],
+};

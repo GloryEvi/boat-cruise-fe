@@ -15,7 +15,7 @@
 }
 
 .filter-select {
-  padding: 10px 16px;
+  padding: 10px 40px 10px 16px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 14px;
@@ -25,6 +25,11 @@
   outline: none;
   transition: border-color 0.2s;
   min-width: 140px;
+  appearance: none;
+  background-image: url('/assets/yachts/icons/dropdown.png');
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 8px;
 }
 
 .filter-select:focus {

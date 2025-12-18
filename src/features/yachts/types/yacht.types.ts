@@ -16,3 +16,23 @@ export interface FilterOptions {
   maxPrice: number;
   sortBy: string;
 }
+
+export interface YachtDetails extends Yacht {
+  description: string;
+  images: string[];
+  included: string[];
+  cancellationPolicy: {
+    gracePeriod: string;
+    description: string;
+  };
+  host: {
+    name: string;
+    avatar: string;
+    joinedDate: string;
+    operatorReviews: number;
+  };
+  durationOptions: {
+    duration: string;
+    price: number;
+  }[];
+}

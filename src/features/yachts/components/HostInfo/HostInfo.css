@@ -1,0 +1,59 @@
+.host-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 24px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.host-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.host-details {
+  flex: 1;
+}
+
+.host-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 3px 0;
+}
+
+.host-meta {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 4px 0;
+}
+
+.host-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rating-star {
+  font-size: 13px;
+}
+
+.rating-text {
+  font-size: 13px;
+  color: #000;
+}
+
+@media (max-width: 768px) {
+  .host-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .host-avatar {
+    width: 60px;
+    height: 60px;
+  }
+}

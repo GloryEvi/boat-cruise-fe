@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { InternalLayout } from '../../../shared/layout/InternalLayout';
 import { YachtGrid } from '../components/YachtGrid/YachtGrid';
@@ -15,42 +15,39 @@ export const FeaturedYachtsPage = () => {
     sortBy: 'price-low',
   });
 
-  // Filter and sort yachts
-  let filteredYachts = [...ALL_YACHTS];
+  const filteredYachts = useMemo(() => {
+    let result = [...ALL_YACHTS];
 
-  if (filters.minPrice > 0) {
-    filteredYachts = filteredYachts.filter(
-      (y) => y.pricePerHour >= filters.minPrice
-    );
-  }
-  if (filters.maxPrice > 0) {
-    filteredYachts = filteredYachts.filter(
-      (y) => y.pricePerHour <= filters.maxPrice
-    );
-  }
+    if (filters.minPrice > 0) {
+      result = result.filter((y) => y.pricePerHour >= filters.minPrice);
+    }
+    if (filters.maxPrice > 0) {
+      result = result.filter((y) => y.pricePerHour <= filters.maxPrice);
+    }
 
-  if (filters.capacity) {
-    if (filters.capacity === '31+') {
-      filteredYachts = filteredYachts.filter((y) => y.capacity >= 31);
-    } else {
-      const parts = filters.capacity.split('-').map(Number);
-      const [min, max] = parts;
+    if (filters.capacity) {
+      if (filters.capacity === '31+') {
+        result = result.filter((y) => y.capacity >= 31);
+      } else {
+        const parts = filters.capacity.split('-').map(Number);
+        const [min, max] = parts;
 
-      if (parts.length === 2 && !parts.some(isNaN)) {
-        filteredYachts = filteredYachts.filter(
-          (y) => y.capacity >= min && y.capacity <= max
-        );
+        if (parts.length === 2 && !parts.some(isNaN)) {
+          result = result.filter((y) => y.capacity >= min && y.capacity <= max);
+        }
       }
     }
-  }
 
-  if (filters.sortBy === 'price-low') {
-    filteredYachts.sort((a, b) => a.pricePerHour - b.pricePerHour);
-  } else if (filters.sortBy === 'price-high') {
-    filteredYachts.sort((a, b) => b.pricePerHour - a.pricePerHour);
-  } else if (filters.sortBy === 'rating') {
-    filteredYachts.sort((a, b) => b.rating - a.rating);
-  }
+    if (filters.sortBy === 'price-low') {
+      result.sort((a, b) => a.pricePerHour - b.pricePerHour);
+    } else if (filters.sortBy === 'price-high') {
+      result.sort((a, b) => b.pricePerHour - a.pricePerHour);
+    } else if (filters.sortBy === 'rating') {
+      result.sort((a, b) => b.rating - a.rating);
+    }
+
+    return result;
+  }, [filters]);
 
   return (
     <InternalLayout>

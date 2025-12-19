@@ -7,6 +7,7 @@ import {
   VERIFICATION_SUCCESS,
 } from './verification.config';
 import { isNumericInput, parseClipboardData } from './verification.ts';
+import { authApi } from '../api/authApi';
 
 type VerificationType = 'signup' | 'password-reset';
 
@@ -24,7 +25,6 @@ export const useVerification = (email: string, type: VerificationType) => {
   );
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  // Timer countdown
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -98,26 +98,36 @@ export const useVerification = (email: string, type: VerificationType) => {
 
     setIsLoading(true);
 
-    // TODO: Replace with API call
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await authApi.verifyOtp({
+        email,
+        otp: verificationCode,
+      });
 
       if (type === 'password-reset') {
-        navigate('/reset-password');
+        navigate('/reset-password', {
+          state: { email, otp: verificationCode },
+        });
       } else {
         navigate('/login');
       }
-    }, VERIFICATION_CONFIG.API_DELAY);
+    } catch (error: unknown) {
+      const err = error as { response?: { data?: { message?: string } } };
+      const errorMessage =
+        err.response?.data?.message || 'Verification failed. Please try again.';
+      setError(errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleResendCode = async () => {
     setIsResending(true);
     clearMessages();
 
-    // TODO: Replace with API call
-    setTimeout(() => {
-      console.log('Resending verification code to:', email);
-      setIsResending(false);
+    try {
+      await authApi.resendOtp({ email });
+
       setSuccessMessage(VERIFICATION_SUCCESS.CODE_RESENT);
       setTimeLeft(VERIFICATION_CONFIG.INITIAL_TIME);
       resetCodeInputs();
@@ -126,7 +136,15 @@ export const useVerification = (email: string, type: VerificationType) => {
         () => setSuccessMessage(''),
         VERIFICATION_CONFIG.SUCCESS_MESSAGE_DURATION
       );
-    }, VERIFICATION_CONFIG.API_DELAY);
+    } catch (error: unknown) {
+      const err = error as { response?: { data?: { message?: string } } };
+      const errorMessage =
+        err.response?.data?.message ||
+        'Failed to resend code. Please try again.';
+      setError(errorMessage);
+    } finally {
+      setIsResending(false);
+    }
   };
 
   return {

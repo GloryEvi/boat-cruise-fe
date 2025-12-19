@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import type { SignupFormData } from '../types/auth.types';
 import { validateForm } from './validation.ts';
 import { signupValidationRules } from './signup.config.ts';
+import { authApi } from '../api/authApi';
 
 const initialFormData: SignupFormData = {
   email: '',
@@ -38,13 +39,24 @@ export const useSignupForm = () => {
 
     setIsLoading(true);
 
-    // TODO: Replace with API call
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await authApi.signup({
+        email: formData.email,
+        password: formData.password,
+        phoneNumber: formData.mobile,
+      });
+
       navigate('/verification', {
         state: { email: formData.email, type: 'signup' },
       });
-    }, 2000);
+    } catch (error: unknown) {
+      const err = error as { response?: { data?: { message?: string } } };
+      const errorMessage =
+        err.response?.data?.message || 'Signup failed. Please try again.';
+      setErrors({ email: errorMessage });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return {

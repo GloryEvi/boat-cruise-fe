@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import type { ForgotPasswordFormData } from '../types/auth.types';
 import { validateForm } from './validation';
 import { forgotPasswordValidationRules } from './forgotPassword.config';
+import { authApi } from '../api/authApi';
 
 const initialFormData: ForgotPasswordFormData = {
   email: '',
@@ -35,13 +36,23 @@ export const useForgotPassword = () => {
 
     setIsLoading(true);
 
-    // TODO: Replace with API call
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await authApi.forgotPassword({
+        email: formData.email,
+      });
+
       navigate('/verification', {
         state: { email: formData.email, type: 'password-reset' },
       });
-    }, 2000);
+    } catch (error: unknown) {
+      const err = error as { response?: { data?: { message?: string } } };
+      const errorMessage =
+        err.response?.data?.message ||
+        'Failed to send reset email. Please try again.';
+      setError(errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return {

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../shared/types/useAuth';
 import type { FormEvent } from 'react';
 import type { LoginFormData } from '../types/auth.types';
+import { authApi } from '../api/authApi';
 
 export const useLoginForm = () => {
   const navigate = useNavigate();
@@ -46,18 +47,23 @@ export const useLoginForm = () => {
 
     setIsLoading(true);
 
-    // TODO: Replace with API call
-    setTimeout(() => {
-      // Mock user data
-      const user = {
-        id: '1',
+    try {
+      const response = await authApi.login({
         email: formData.email,
-      };
+        password: formData.password,
+      });
 
-      login(user);
-      setIsLoading(false);
+      login(response.user, response.token);
+
       navigate('/home');
-    }, 2000);
+    } catch (error: unknown) {
+      const err = error as { response?: { data?: { message?: string } } };
+      const errorMessage =
+        err.response?.data?.message || 'Login failed. Please try again.';
+      setErrors({ email: errorMessage });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return {

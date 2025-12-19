@@ -13,8 +13,7 @@ export interface LoginFormData {
 export interface User {
   id: string;
   email: string;
-  mobile: string;
-  createdAt: string;
+  phoneNumber: string;
 }
 
 export interface AuthResponse {
